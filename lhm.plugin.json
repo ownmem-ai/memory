@@ -1,0 +1,225 @@
+{
+  "author": "ownmem",
+  "authorUrl": "https://github.com/ownmem-ai",
+  "cloudEndpoint": "https://mcp.ownmem.ai/mcp",
+  "description": "Zero-knowledge encrypted AI memory you own. Search, read and edit it from any agent; calls are free. Remote MCP server with OAuth 2.1 sign-in.",
+  "homepage": "https://ownmem.ai/docs/agents-mcp?ref=lobehub",
+  "icon": "https://ownmem.ai/ownmem-app-icon-512.png",
+  "identifier": "ownmem-ai-memory",
+  "name": "ownmem memory",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "memory",
+    "ai-memory",
+    "encryption",
+    "zero-knowledge",
+    "claude-code",
+    "remote-mcp"
+  ],
+  "tools": [
+    {
+      "name": "memory_bootstrap",
+      "title": "Load memory overview",
+      "description": "Returns a short overview of the user's ownmem memory: the resident summary, the user's optional rules file and an index of memory folders and files. Read-only and size-capped.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "memory_search",
+      "title": "Search memories",
+      "description": "Full-text search across the user's ownmem memory files (Markdown, Chinese and English). Returns matching file paths with a few line-numbered snippets per file, never whole files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Keywords"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Max files to return (default 5, max 20)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "memory_view",
+      "title": "View memory file or folder",
+      "description": "Read one memory file with 1-based line numbers, or list a folder (2 levels deep, with sizes). Long files: pass view_range [start, end].",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Absolute path under /memories, e.g. /memories/profile.md or /memories/work/"
+          },
+          "view_range": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Optional [startLine, endLine], 1-based, inclusive; endLine -1 = end of file"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "memory_create",
+      "title": "Create memory file",
+      "description": "Create a new Markdown file in the user's memory vault. Never overwrites. Secrets are rejected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Absolute path under /memories, e.g. /memories/profile.md or /memories/work/"
+          },
+          "file_text": {
+            "type": "string",
+            "maxLength": 524288,
+            "description": "Full content of the new file"
+          }
+        },
+        "required": [
+          "path",
+          "file_text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "memory_str_replace",
+      "title": "Edit memory file",
+      "description": "Replace text in a memory file; old_str must match exactly one place. Secrets are rejected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Absolute path under /memories, e.g. /memories/profile.md or /memories/work/"
+          },
+          "old_str": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 524288
+          },
+          "new_str": {
+            "type": "string",
+            "maxLength": 524288
+          }
+        },
+        "required": [
+          "path",
+          "old_str",
+          "new_str"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "memory_insert",
+      "title": "Insert into memory file",
+      "description": "Insert text after line insert_line (0 = beginning of file). Not idempotent. Secrets are rejected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Absolute path under /memories, e.g. /memories/profile.md or /memories/work/"
+          },
+          "insert_line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "insert_text": {
+            "type": "string",
+            "maxLength": 524288
+          }
+        },
+        "required": [
+          "path",
+          "insert_line",
+          "insert_text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vault_status",
+      "title": "Vault status",
+      "description": "Whether the user's ownmem vault is reachable right now, this connection's client identity, write folder and readable scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "0.1.0"
+}

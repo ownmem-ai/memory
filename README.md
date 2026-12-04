@@ -46,6 +46,10 @@ By default tool calls are relayed to your open, unlocked ownmem tab at [ownmem.a
 
 On first use your browser opens the consent page at `ownmem.ai/chat/connect`; check which app is asking and click **Allow**. Per-client guides: [Claude Code](https://ownmem.ai/docs/integrations/claude-code) · [Codex](https://ownmem.ai/docs/integrations/codex) · [Cursor](https://ownmem.ai/docs/integrations/cursor) · [ChatGPT](https://ownmem.ai/docs/integrations/chatgpt).
 
+## Try it on Glama
+
+The server is listed on Glama: [glama.ai/mcp/connectors/ai.ownmem/memory](https://glama.ai/mcp/connectors/ai.ownmem/memory). There you can browse its tools and check its quality score.
+
 ## Claude Code skill
 
 [`skills/ownmem-memory/SKILL.md`](skills/ownmem-memory/SKILL.md) tells an agent when to search, read and save memory. Copy the folder into `~/.claude/skills/`.
