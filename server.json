@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.ownmem/memory",
+  "description": "Zero-knowledge encrypted AI memory you own. Search, read and edit it from any agent; calls are free.",
+  "title": "ownmem memory",
+  "version": "0.1.0",
+  "websiteUrl": "https://ownmem.ai/docs/agents-mcp",
+  "icons": [
+    { "src": "https://ownmem.ai/ownmem-app-icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.ownmem.ai/mcp" }
+  ]
+}

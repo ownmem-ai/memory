@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "ownmem": { "type": "http", "url": "https://mcp.ownmem.ai/mcp" }
+  }
+}

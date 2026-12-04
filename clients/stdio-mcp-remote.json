@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "ownmem": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp.ownmem.ai/mcp"] }
+  }
+}
