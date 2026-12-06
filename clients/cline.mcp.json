@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ownmem": {
+      "type": "streamableHttp",
+      "url": "https://mcp.ownmem.ai/mcp",
+      "disabled": false
+    }
+  }
+}

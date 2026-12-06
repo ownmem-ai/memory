@@ -40,6 +40,8 @@ By default tool calls are relayed to your open, unlocked ownmem tab at [ownmem.a
 | ChatGPT | Settings → Apps & Connectors → Advanced → Developer mode → Create → URL `https://mcp.ownmem.ai/mcp`, authentication OAuth |
 | Codex CLI | `codex mcp add ownmem --url https://mcp.ownmem.ai/mcp`, then `codex mcp login ownmem` |
 | Cursor | [`clients/cursor.mcp.json`](clients/cursor.mcp.json) → `~/.cursor/mcp.json` |
+| Cline | [`clients/cline.mcp.json`](clients/cline.mcp.json) (Streamable HTTP), or the `mcp-remote` config below. Agent-readable steps: [`llms-install.md`](llms-install.md) |
+| Windsurf | [`clients/windsurf.mcp.json`](clients/windsurf.mcp.json) → `~/.codeium/windsurf/mcp_config.json` |
 | VS Code | `code --add-mcp '{"name":"ownmem","type":"http","url":"https://mcp.ownmem.ai/mcp"}'` or [`clients/vscode.mcp.json`](clients/vscode.mcp.json) |
 | stdio-only clients | [`clients/stdio-mcp-remote.json`](clients/stdio-mcp-remote.json) (via `mcp-remote`) |
 | MCP Inspector | `npx @modelcontextprotocol/inspector` → Streamable HTTP → the endpoint |

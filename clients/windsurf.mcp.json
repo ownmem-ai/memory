@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "ownmem": { "serverUrl": "https://mcp.ownmem.ai/mcp" }
+  }
+}
